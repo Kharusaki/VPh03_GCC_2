@@ -1,0 +1,42 @@
+# VCS / editors
+.git
+.gitignore
+.idea
+.vscode
+
+# Virtualenv and caches
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+
+# Secrets: credentials, tokens, local settings
+*.json
+!config/settings.example.json
+!*.example.json
+.env
+.env.*
+*.pem
+*.key
+config/google_oauth_token.json
+spreadsheet_id.txt
+Айди таблицы.txt
+notforgit
+
+# Local data / reports
+db/*.sqlite3*
+exports/
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.log
+
+# Docs not needed inside the image
+README_SOURCE.md
+Как запустить.txt
+tests
+docker-compose.yml

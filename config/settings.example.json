@@ -1,0 +1,10 @@
+{
+  "db_path": "db/crm.sqlite3",
+  "api_base_url": "http://127.0.0.1:8000",
+  "api_host": "127.0.0.1",
+  "api_port": 8000,
+  "google_service_account_file": "",
+  "google_oauth_client_secret_file": "",
+  "google_drive_folder_id": "",
+  "google_oauth_token_file": "config/google_oauth_token.json"
+}

@@ -1,0 +1,9 @@
+# Вставьте сюда ID Google Таблицы или ссылку на неё.
+# Этот файл — только пример: скопируйте его в spreadsheet_id.txt и замените
+# содержимое. spreadsheet_id.txt в Git не попадает.
+#
+# Можно указать как чистый ID (строка ~44 символа), так и полную ссылку:
+# https://docs.google.com/spreadsheets/d/ВАШ_ID/edit
+#
+# Альтернативы: переменная окружения GOOGLE_SHEET_ID или аргумент
+# spreadsheet_id при создании GoogleSheetsClient.

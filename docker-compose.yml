@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mini-crm:latest
+    container_name: mini-crm
+    ports:
+      # API and the noVNC web desktop are exposed only on the local machine.
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+      - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONUTF8=1
+      - CRM_IN_DOCKER=1
+      - CRM_DISABLE_API_AUTOSTART=1
+      # Always use the API inside this container, even if the mounted
+      # settings.json contains an address meant for local development.
+      - CRM_API_BASE_URL=http://127.0.0.1:8000
+      - GOOGLE_OAUTH_TIMEOUT=15
+      - SCREEN_WIDTH=1440
+      - SCREEN_HEIGHT=900
+      # Shown in the GUI so CSV paths point to the host, not /app/exports.
+      # Override with an absolute path for a nicer message if you want:
+      #   $env:CRM_HOST_EXPORTS_DIR = (Resolve-Path .\exports).Path
+      - CRM_HOST_EXPORTS_DIR=${CRM_HOST_EXPORTS_DIR:-exports}
+    volumes:
+      # SQLite database survives container recreation.
+      - crm_db:/app/db
+      # Local settings and Google token; GUI can save changes here.
+      - ./config:/app/config
+      # CSV reports are written here and are visible on the host.
+      - ./exports:/app/exports
+    stop_grace_period: 10s
+
+volumes:
+  crm_db:

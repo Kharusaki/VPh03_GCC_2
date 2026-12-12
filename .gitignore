@@ -1,0 +1,54 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Secrets and local credentials (never commit)
+*.json
+!config/settings.example.json
+!*.example.json
+.env
+.env.*
+*.pem
+*.key
+
+# Local folder for keys, tokens and homework files
+notforgit/
+
+# Google Spreadsheet IDs / tokens
+spreadsheet_id.txt
+Айди таблицы.txt
+!spreadsheet_id.example.txt
+config/google_oauth_token.json
+
+# Local database
+db/*.sqlite3
+db/*.sqlite3-wal
+db/*.sqlite3-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Reports / exports / homework files
+exports/
+*.csv
+*.xlsx
+*.xls
+*.docx
+~$*
+
+# Logs and caches
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

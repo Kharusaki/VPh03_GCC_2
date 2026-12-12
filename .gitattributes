@@ -1,0 +1,15 @@
+# Normalise line endings: shell scripts and Docker files must stay LF,
+# otherwise the container entrypoint fails with "bad interpreter".
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.js   text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
+Dockerfile text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.docx binary
+*.xlsx binary
